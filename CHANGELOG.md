@@ -25,6 +25,7 @@
 
 ### Mixin
 
+* [CHANGE] Alerts and dashboards: Read container memory limits from `kube_pod_container_resource_limits{resource="memory"}` instead of `container_spec_memory_limit_bytes`, matching the CPU limit change in #14425. `MimirAllocatingTooMuchMemory` and `MimirAlertmanagerAllocatingTooMuchMemory` never fired, and the memory limit lines on the resources dashboards were empty, where cAdvisor's `container_spec_*` metrics are dropped, as kube-prometheus-stack does by default. These alerts and panels now require kube-state-metrics. #<PR>
 * [FEATURE] Alerts: Add `MimirInconsistentCompartmentEpochs`, firing when Mimir instances in the same cluster export different `cortex_compartments_epochs_hash` values after a change of the compartment epochs has propagated. #17691 #17739
 * [ENHANCEMENT] Dashboards: Add the "Slab 2 age per pod" panel to the "Query-frontend – memcached-cardinality" row of the "Mimir / Queries" dashboard. The panel shows the age in seconds of the oldest item in slab class 2 of each memcached-cardinality instance. Use it to monitor how long the cache keeps cardinality estimates. #17677
 * [ENHANCEMENT] Dashboards: Add the experimental `/api/v1/search/metadata` endpoint to the "Overview" per-endpoint query breakdown. #17613
